@@ -31,20 +31,6 @@ Tidak seperti sistem virtualisasi enterprise yang berat dan penuh ratusan menu k
 
 > **Filosofi HaluOS:** *Pasang ISO → Nyalakan Server → Buka Browser → Jalankan VM.*
 
----
-<p align="center">
-  <img src="assets/halubox-logo.png" alt="HaluOS — Ubuntu 26.04 LTS Server with HaluBox" width="320" />
-</p>
-
-<h1 align="center">HaluOS 26.04 LTS Server</h1>
-<p align="center">
-  <strong>Distribusi Server Turunan Ubuntu 26.04 LTS (Resolute) dengan HaluBox — Simple KVM Web-Based Manager Terpasang Bawaan</strong>
-</p>
-
----
-
-**HaluOS** adalah distribusi Linux server turunan **Ubuntu 26.04 LTS Server** yang dirancang khusus sebagai platform virtualisasi siap pakai (*turnkey hypervisor*). Begitu selesai diinstall, seluruh tumpukan **KVM/QEMU**, **libvirt**, **UEFI (OVMF & ARM64 AAVMF)**, **TPM 2.0 (`swtpm`)**, **noVNC offline**, dan **HaluBox Web Manager** langsung aktif di port `8000` lengkap dengan layar konsol IP otomatis layaknya Proxmox VE.
-
 ## Apa yang Sudah Termasuk di Dalam HaluOS?
 
 - **Base OS**: Ubuntu 26.04 LTS Server (`resolute`, `amd64`).
