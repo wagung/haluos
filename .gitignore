@@ -1,0 +1,12 @@
+# Build work & ISO outputs
+work/
+dist/
+*.iso
+*.sha256
+*.qcow2
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

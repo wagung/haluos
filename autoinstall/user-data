@@ -1,0 +1,32 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  timezone: Asia/Makassar
+  keyboard:
+    layout: us
+  identity:
+    hostname: haluos
+    username: haluos
+    # Password default: "haluos" (ubah di config/haluos.conf sebelum build produksi!)
+    password: "$6$rounds=4096$haluossalt2604$5V3Y.3X7e9b5Q1u8K2r4N6m8P0q2S4t6U8w0Y2a4C6e8G0i2K4m6O8q0S2u4W6y8A0c2E4g6I8k0M2o4Q6s8."
+  ssh:
+    install-server: true
+    allow-pw: true
+  network:
+    version: 2
+    ethernets:
+      id0:
+        match:
+          name: "e*"
+        dhcp4: true
+  storage:
+    layout:
+      name: lvm
+      sizing-policy: all
+  updates: security
+  late-commands:
+    - mkdir -p /target/tmp/haluos-install
+    - cp -a /cdrom/haluos/. /target/tmp/haluos-install/
+    - curtin in-target --target=/target -- bash /tmp/haluos-install/scripts/haluos-provision.sh /tmp/haluos-install
+    - rm -rf /target/tmp/haluos-install

@@ -1,0 +1,12 @@
+[Unit]
+Description=Update HaluOS TTY Login Banner with HaluBox Web URL
+After=network-online.target halubox.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/haluos-banner
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

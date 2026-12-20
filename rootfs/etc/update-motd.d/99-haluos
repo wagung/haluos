@@ -1,0 +1,10 @@
+#!/bin/sh
+PORT="8000"
+[ -f /etc/default/halubox ] && . /etc/default/halubox && PORT="${KVM_WEB_PORT:-8000}"
+IP_ADDR="$(hostname -I 2>/dev/null | awk '{print $1}')"
+echo ""
+echo "  HaluOS 26.04 LTS — Simple KVM Web-Based Manager (HaluBox)"
+echo "  Web Dashboard : http://${IP_ADDR:-127.0.0.1}:${PORT}"
+echo "  Status CLI    : haluos-status"
+echo "  Website       : https://planetkode.com | wagungs@gmail.com"
+echo ""

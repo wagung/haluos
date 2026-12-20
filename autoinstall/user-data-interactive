@@ -1,0 +1,19 @@
+#cloud-config
+# Mode Interaktif: pengguna memilih disk, jaringan, dan akun sendiri di Subiquity,
+# lalu HaluOS + HaluBox beserta semua dependensinya dipasang otomatis di akhir instalasi.
+autoinstall:
+  version: 1
+  interactive-sections:
+    - locale
+    - keyboard
+    - network
+    - storage
+    - identity
+  ssh:
+    install-server: true
+    allow-pw: true
+  late-commands:
+    - mkdir -p /target/tmp/haluos-install
+    - cp -a /cdrom/haluos/. /target/tmp/haluos-install/
+    - curtin in-target --target=/target -- bash /tmp/haluos-install/scripts/haluos-provision.sh /tmp/haluos-install
+    - rm -rf /target/tmp/haluos-install

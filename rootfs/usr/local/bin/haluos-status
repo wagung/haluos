@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Utilitas CLI untuk memeriksa status HaluOS, KVM, Libvirt, dan HaluBox
+set -euo pipefail
+
+PORT="8000"
+[ -f /etc/default/halubox ] && source /etc/default/halubox && PORT="${KVM_WEB_PORT:-8000}"
+IP_ADDR="$(hostname -I 2>/dev/null | awk '{print $1}')"
+
+echo "============================================================"
+echo "  HaluOS 26.04 LTS — System & Hypervisor Status"
+echo "============================================================"
+echo "Hostname      : $(hostname)"
+echo "IP Address    : ${IP_ADDR:-Tidak terdeteksi}"
+echo "HaluBox URL   : http://${IP_ADDR:-127.0.0.1}:${PORT}"
+echo "Kernel        : $(uname -r)"
+echo "KVM Device    : $([ -e /dev/kvm ] && echo 'Tersedia (/dev/kvm)' || echo 'Tidak tersedia (QEMU TCG mode)')"
+echo "libvirtd      : $(systemctl is-active libvirtd 2>/dev/null || echo 'inactive')"
+echo "halubox       : $(systemctl is-active halubox 2>/dev/null || echo 'inactive')"
+echo "------------------------------------------------------------"
+echo "Daftar VM (virsh list --all):"
+virsh list --all 2>/dev/null || echo "  (tidak dapat mengakses virsh; jalankan dengan sudo)"
+echo "------------------------------------------------------------"
+echo "Storage Pools:"
+virsh pool-list --all 2>/dev/null || true
+echo "============================================================"

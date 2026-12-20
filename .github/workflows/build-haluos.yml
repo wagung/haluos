@@ -1,0 +1,61 @@
+name: Validate & Build HaluOS 26.04 ISO
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      build_iso:
+        description: "Bangun ISO HaluOS penuh (mengunduh Ubuntu 26.04 Server ISO)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout HaluOS
+        uses: actions/checkout@v4
+
+      - name: Check Bash script syntax
+        run: |
+          bash -n build-haluos-iso.sh
+          bash -n haluos-convert.sh
+          bash -n test-vm.sh
+          bash -n scripts/haluos-provision.sh
+          bash -n scripts/download-offline-debs.sh
+          bash -n rootfs/usr/local/bin/haluos-banner
+          bash -n rootfs/usr/local/bin/haluos-status
+
+      - name: Validate Subiquity autoinstall YAML
+        run: |
+          python3 -c "import yaml; yaml.safe_load(open('autoinstall/user-data')); yaml.safe_load(open('autoinstall/user-data-interactive')); print('YAML OK')"
+
+  build-iso:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.build_iso == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout HaluOS
+        uses: actions/checkout@v4
+
+      - name: Install ISO build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso p7zip-full dpkg-dev curl squashfs-tools
+
+      - name: Build HaluOS 26.04 Server ISO
+        run: |
+          sudo bash build-haluos-iso.sh --no-offline
+
+      - name: Upload HaluOS ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haluos-26.04-server-iso
+          path: dist/haluos-26.04-server-amd64.iso*

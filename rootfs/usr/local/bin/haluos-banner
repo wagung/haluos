@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Memperbarui /etc/issue (layar login TTY console) dengan IP server & URL HaluBox
+set -euo pipefail
+
+PORT="8000"
+if [ -f /etc/default/halubox ]; then
+  # shellcheck disable=SC1091
+  source /etc/default/halubox || true
+  PORT="${KVM_WEB_PORT:-8000}"
+fi
+
+IP_ADDR="$(hostname -I 2>/dev/null | awk '{print $1}')"
+if [ -z "${IP_ADDR}" ]; then
+  IP_ADDR="<IP-SERVER-ANDA>"
+fi
+
+cat >/etc/issue <<EOF
+
+====================================================================
+  HaluOS 26.04 LTS — Powered by HaluBox (Simple KVM Web Manager)
+====================================================================
+
+  Akses Web GUI HaluBox di browser Anda:
+    --> http://${IP_ADDR}:${PORT}
+
+  Login Web Awal : admin / admin123 (segera ubah setelah masuk)
+  Website        : https://planetkode.com
+  Kontak         : wagungs@gmail.com
+
+  Ketik 'haluos-status' setelah login SSH/TTY untuk cek kesehatan KVM.
+====================================================================
+
+\n \l
+EOF

@@ -1,0 +1,34 @@
+# Daftar paket yang dipasang otomatis di HaluOS 26.04 Server
+# Core KVM / QEMU / Libvirt
+qemu-kvm
+qemu-system-x86
+qemu-system-arm
+qemu-utils
+libvirt-daemon-system
+libvirt-clients
+bridge-utils
+dnsmasq-base
+
+# UEFI (x86 & ARM64) & TPM 2.0 (Windows 11)
+ovmf
+qemu-efi-aarch64
+swtpm
+swtpm-tools
+
+# Dependensi HaluBox Web Manager & Console Offline
+python3
+python3-fastapi
+python3-uvicorn
+python3-pydantic
+python3-psutil
+python3-multipart
+python3-libvirt
+python3-websockets
+novnc
+
+# Utilitas Server & Keamanan
+openssh-server
+ufw
+curl
+htop
+net-tools
